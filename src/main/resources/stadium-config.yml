@@ -1,0 +1,42 @@
+# Available seats, discount prices, and reserved seat numbers are fixed by the stadium.
+# Preferred-seat counts are the example figures from Table 1. This part does not
+# gather preferences, so those counts are not recalculated from fan records.
+# Estimated Total Earnings is calculated in PreferenceSummaryService.
+stadium:
+  stands:
+    - position: East
+      available-seats: 3
+      preferred-seats: 2
+      discount-price: 10.00
+      reserved-seats:
+        - E001
+        - E002
+        - E003
+    - position: West
+      available-seats: 3
+      preferred-seats: 16
+      discount-price: 5.00
+      reserved-seats:
+        - W501
+        - W502
+        - W503
+    - position: South
+      available-seats: 5
+      preferred-seats: 2
+      discount-price: 2.00
+      reserved-seats:
+        - S101
+        - S102
+        - S103
+        - S104
+        - S105
+    - position: North
+      available-seats: 5
+      preferred-seats: 1
+      discount-price: 2.00
+      reserved-seats:
+        - N601
+        - N602
+        - N603
+        - N604
+        - N605
