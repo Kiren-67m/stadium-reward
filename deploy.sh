@@ -26,11 +26,17 @@ pkill -f 'stadium-reward-0.0.1-SNAPSHOT.jar' || true
 pkill -f 'mwccdc-0.0.1-SNAPSHOT.jar' || true
 sleep 1
 
-nohup java -jar "$JAR" > "$LOG_FILE" 2>&1 &
-echo $! > "$PID_FILE"
+# Keep the deployed process running after Jenkins finishes the build.
+JENKINS_NODE_COOKIE=stadium-reward nohup java -jar "$JAR" </dev/null > "$LOG_FILE" 2>&1 &
+APP_PID=$!
+echo "$APP_PID" > "$PID_FILE"
 
-for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do
-    if wget -qO- http://localhost:8080/ > "$APP_DIR/wget-check.html"; then
+for ((attempt = 0; attempt < 30; attempt++)); do
+    if ! kill -0 "$APP_PID" 2>/dev/null; then
+        break
+    fi
+    if wget -q --timeout=3 --tries=1 -O "$APP_DIR/wget-check.html" http://127.0.0.1:8080/ \
+            && grep -q '<title>Preference Page</title>' "$APP_DIR/wget-check.html"; then
         echo "Reward app is up"
         head -20 "$APP_DIR/wget-check.html"
         exit 0

@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    options {
+        disableConcurrentBuilds()
+    }
+
     // The VM is on a private subnet, so GitHub cannot call Jenkins.
     // Jenkins asks GitHub every two minutes.
     triggers {
